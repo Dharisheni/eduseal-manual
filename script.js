@@ -14,9 +14,6 @@
     if(!topicMap.has(id)) id='overview';
     for(const t of topics)t.hidden=t.id!==id;
     for(const a of links){if(a.dataset.topic===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');}
-    if(!search.value.trim()){
-      for(const g of document.querySelectorAll('.navgroup'))g.open=!!g.querySelector('[aria-current="page"]');
-    }
     document.title=topicMap.get(id).querySelector('h1').textContent+' | EduSeal User Manual';
     closeMenu(); window.scrollTo(0,0);
   }
@@ -31,10 +28,7 @@
       const match=!q||q.split(/\s+/).every(word=>article.textContent.toLowerCase().includes(word));
       a.hidden=!match;if(match)count++;
     }
-    for(const g of document.querySelectorAll('.navgroup')){
-      g.hidden=![...g.querySelectorAll('a')].some(a=>!a.hidden);
-      g.open=q?!g.hidden:!!g.querySelector('[aria-current="page"]');
-    }
+    for(const g of document.querySelectorAll('.navgroup'))g.hidden=![...g.querySelectorAll('a')].some(a=>!a.hidden);
     searchStatus.textContent=q?count+' matching '+(count===1?'guide':'guides'):'';
   });
   search.addEventListener('keydown',ev=>{if(ev.key==='Enter'){const first=links.find(a=>!a.hidden);if(first){location.hash=first.dataset.topic;search.blur();closeMenu();}}});
